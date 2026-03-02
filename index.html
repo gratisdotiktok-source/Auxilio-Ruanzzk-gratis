@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-br">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8a2be2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Nubank</title>
+  <link rel="icon" href="https://logodownload.org/wp-content/uploads/2019/08/nubank-logo-3.png">
+  <link rel="apple-touch-icon" href="https://logodownload.org/wp-content/uploads/2019/08/nubank-logo-3.png">
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIk51YmFuayIsCiAgInNob3J0X25hbWUiOiAiTnViYW5rIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiM0NDQ0NDQiLAogICJ0aGVtZV9jb2xvciI6ICIjNDQ0NDQ0IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiaHR0cHM6Ly9sb2dvZG93bmxvYWQub3JnL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDE5LzA4L251YmFuay1sb2dvLTMucG5nIiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciCiAgICB9LAogICAgewogICAgICAic3JjIjogImh0dHBzOi8vbG9nb2Rvd25vYWQub3JnL3dwLWNvbnRlbnQvdXBsb2Fkcy8yMDE5LzA4L251YmFuay1sb2dvLTMucG5nIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciCiAgICB9CiAgIF0KfQ==">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* REMOVE DESTAQUES DE CLIQUE E FORMATAÇÃO GERAL */
+    * { 
+        margin:0; padding:0; box-sizing:border-box; 
+        font-family:'Segoe UI',sans-serif; 
+        user-select:none; -webkit-user-select:none;
+        -webkit-tap-highlight-color: transparent; 
+        outline: none;
+    }
+    body { background:#000; color:#fff; min-height:100vh; display:flex; justify-content:center; align-items:center; overflow:hidden; }
+    
+    /* BOLA DO FOV ROXA */
+    #fovCircle {
+        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        border: 2px solid #bc13fe; border-radius: 50%; pointer-events: none;
+        display: none; z-index: 9999; box-shadow: 0 0 15px #8a2be2;
+    }
+    /* TELA DE LOGIN */
+    .login-screen {
+        position:fixed; top:0; left:0; width:100%; height:100%;
+        background:#000; display:flex; justify-content:center; align-items:center; z-index:1000;
+    }
+    .login-box {
+        width:280px; padding:25px; background:rgba(20,10,35,0.95);
+        border:2px solid #8a2be2; border-radius:15px; text-align:center;
+        box-shadow: 0 0 20px #8a2be2;
+    }
+    .login-input {
+        width:100%; padding:12px; margin:15px 0; background:rgba(0,0,0,0.5);
+        border:2px solid #8a2be2; border-radius:8px; color:#fff; text-align:center; font-weight:bold;
+    }
+    /* CONTAINER PRINCIPAL */
+    .container { width:320px; background:rgba(20, 10, 35, 0.95); border-radius:20px; overflow:hidden; box-shadow:0 0 25px rgba(138, 43, 226, 0.4); border:2px solid #8a2be2; display:none; }
+    .header { text-align:center; padding:12px; background:rgba(30, 15, 50, 0.9); border-bottom:2px solid #8a2be2; }
+    .header h1 { color:#bc13fe; text-shadow:0 0 10px #8a2be2; font-size:18px; }
+    
+    .panel { display:flex; height:380px; }
+    .tabs { width:75px; background:rgba(30, 15, 50, 0.9); padding:10px 0; display:flex; flex-direction:column; border-right:2px solid #8a2be2; }
+    .tab { padding:10px 5px; cursor:pointer; text-align:center; font-size:10px; margin:5px; border-radius:8px; background:rgba(138, 43, 226, 0.1); font-weight:bold; display:flex; flex-direction:column; align-items:center; gap:5px; }
+    .tab.active { background:rgba(138, 43, 226, 0.4); border:1px solid #8a2be2; }
+    
+    .content { flex:1; padding:10px; overflow-y:auto; }
+    .tab-content { display:none; }
+    .tab-content.active { display:block; }
+    /* OPÇÕES AIMBOT */
+    .option { display:flex; align-items:center; padding:8px; background:rgba(40, 20, 70, 0.6); border-radius:6px; margin-bottom:8px; font-size:11px; border:1px solid rgba(138, 43, 226, 0.3); cursor:pointer; }
+    .checkbox { width:14px; height:14px; border:2px solid #8a2be2; border-radius:4px; margin-right:8px; display:flex; justify-content:center; align-items:center; font-size:10px; color:#fff; }
+    .checkbox.checked { background:#8a2be2; box-shadow: 0 0 5px #8a2be2; }
+    .slider-value { text-align:center; margin:10px 0 5px; font-weight:bold; font-size:11px; color:#bc13fe; }
+    .slider { width:100%; height:5px; appearance:none; background:rgba(138, 43, 226, 0.2); border-radius:3px; outline:none; }
+    .slider::-webkit-slider-thumb { appearance:none; width:14px; height:14px; border-radius:50%; background:#8a2be2; border:2px solid #fff; }
+    /* ABA PUXADA COM MIRA */
+    .char-box { position: relative; width: 120px; height: 160px; background: #000; border: 1px solid #8a2be2; border-radius: 10px; margin: 0 auto 15px; overflow: hidden; display: flex; justify-content: center; }
+    .char-img { height: 100%; object-fit: contain; z-index: 1; }
+    .aim-target { position: absolute; width: 26px; height: 26px; z-index: 10; display: none; transform: translate(-50%, -50%); pointer-events: none; }
+    .aim-target::before, .aim-target::after { content: ''; position: absolute; background: #ff0000; box-shadow: 0 0 8px #ff0000; }
+    .aim-target::before { left: 50%; top: 0; width: 2px; height: 100%; transform: translateX(-50%); }
+    .aim-target::after { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); }
+    .aim-dot { position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; background: #fff; border-radius: 50%; transform: translate(-50%, -50%); z-index: 11; }
+    .neck-wrap { position: absolute; background: rgba(255, 0, 0, 0.5); width: 22px; height: 10px; border-radius: 40%; filter: blur(2px); z-index: 5; display: none; transform: translate(-50%, -50%); }
+    .puxada-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .btn-puxada { background: rgba(40, 20, 70, 0.6); border: 1px solid #8a2be2; color: white; padding: 10px; border-radius: 6px; font-size: 10px; font-weight: bold; cursor: pointer; border:none; }
+    .btn-puxada.active { background: #8a2be2; }
+    .activate-btn { width:100%; padding:12px; background:linear-gradient(135deg,#6a0dad,#8a2be2); color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:12px; font-weight:bold; margin-top:10px; }
+    /* MODAL SELEÇÃO FF */
+    #gameSelector { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); display:none; justify-content:center; align-items:center; z-index:2000; }
+    .modal-box { width:260px; padding:20px; background:#1e0f32; border:2px solid #8a2be2; border-radius:15px; text-align:center; }
+  </style>
+ </head>
+ <body>
+  <div id="fovCircle"></div>
+  <div class="login-screen" id="loginPage">
+   <div class="login-box">
+    <h2 style="color:#bc13fe">Protection @Ruanzzk</h2>
+    <input type="text" id="userKey" class="login-input" placeholder="Digite sua chave de acesso">
+    <button class="activate-btn" onclick="checkLogin()">ENTRAR</button>
+   </div>
+  </div>
+  <div id="gameSelector">
+   <div class="modal-box">
+    <h3 style="margin-bottom:15px; font-size:14px;">ABRIR QUAL JOGO?</h3>
+    <button class="activate-btn" onclick="abrirFF('com.dts.freefireth')">FREE FIRE NORMAL</button>
+    <button class="activate-btn" style="background:linear-gradient(135deg,#bc13fe,#ff0000)" onclick="abrirFF('com.dts.freefiremax')">FREE FIRE MAX</button>
+    <button class="btn-puxada" style="margin-top:10px; width:100%" onclick="fecharModal()">CANCELAR</button>
+   </div>
+  </div>
+  <div class="container" id="mainContainer">
+   <div class="header">
+    <h1>@RUANZZK</h1>
+   </div>
+   <div class="panel">
+    <div class="tabs">
+     <div class="tab active" data-target="assist">
+      <i class="fas fa-crosshairs"></i><span>AIMBOT</span>
+     </div>
+     <div class="tab" data-target="puxada">
+      <i class="fas fa-bolt"></i><span>PUXADA</span>
+     </div>
+     <div class="tab" data-target="INFO">
+      <i class="fas fa-info-circle"></i><span>INFO</span>
+     </div>
+    </div>
+    <div class="content">
+     <div class="tab-content active" id="assist">
+      <div class="option" onclick="toggleOpt(this)" data-func="aim180">
+       <div class="checkbox"></div>
+       <span>Auxiliar De Mira</span>
+      </div>
+      <div class="option" onclick="toggleOpt(this)" data-func="fps">
+       <div class="checkbox"></div>
+       <span>Alto FPS</span>
+      </div>
+      <div class="option" onclick="toggleOpt(this)" data-func="precisao">
+       <div class="checkbox"></div>
+       <span>Precisão Máxima</span>
+      </div>
+      <div class="option" onclick="toggleOpt(this)" data-func="recoil">
+       <div class="checkbox"></div>
+       <span>Aimbot Full</span>
+      </div>
+      <div class="option" id="fovOpt" onclick="toggleFov(this)">
+       <div class="checkbox"></div>
+       <span>Exibir fov</span>
+      </div>
+      <div class="slider-value" id="fovVal">FOV: [80]</div>
+      <input type="range" min="0" max="360" value="80" class="slider" id="fovSlider" oninput="updateFov(this.value)">
+      <button class="activate-btn" id="btnInjetar" onclick="mostrarSelecao()">INJETAR</button>
+     </div>
+     <div class="tab-content" id="puxada">
+      <div class="char-box">
+       <img src="https://i.postimg.cc/sD9DZVPF/088434c44f2cf1eee975e0018b93cb15.jpg" class="char-img">
+       <div id="neckVisual" class="neck-wrap"></div>
+       <div id="aimVisual" class="aim-target">
+        <div class="aim-dot"></div>
+       </div>
+      </div>
+      <div class="puxada-buttons">
+       <button class="btn-puxada" id="btn-head" onclick="setPart('head')">CABEÇA</button>
+       <button class="btn-puxada" id="btn-neck" onclick="setPart('neck')">PESCOÇO</button>
+       <button class="btn-puxada" id="btn-chest" onclick="setPart('chest')">PEITO</button>
+       <button class="btn-puxada" id="btn-off" onclick="setPart('off')">OFF</button>
+      </div>
+     </div>
+     <div class="tab-content" id="INFO">
+      <div class="option">
+       <span>Dono: Ruan | Criador: Kauan</span>
+      </div>
+      <div class="option" style="font-size: 10px; color: gray;">© Direitos Autorais Reservados</div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const CHAVE_MESTRE = "123";
+    let selecaoPuxada = "off";
+    function checkLogin() {
+        if(document.getElementById('userKey').value === CHAVE_MESTRE) {
+            document.getElementById('loginPage').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainContainer').style.display = 'block';
+            }, 500);
+        } else { alert("CHAVE INCORRETA!"); }
+    }
+    function toggleOpt(el) { el.querySelector('.checkbox').classList.toggle('checked'); }
+    function toggleFov(el) {
+        el.querySelector('.checkbox').classList.toggle('checked');
+        updateFov(document.getElementById('fovSlider').value);
+    }
+    function updateFov(val) {
+        document.getElementById('fovVal').innerText = `FOV: [${val}]`;
+        const circle = document.getElementById('fovCircle');
+        circle.style.width = circle.style.height = val + 'px';
+        circle.style.display = document.querySelector('#fovOpt .checkbox').classList.contains('checked') ? 'block' : 'none';
+    }
+    function setPart(tipo) {
+        selecaoPuxada = tipo;
+        const mira = document.getElementById('aimVisual');
+        const pescoco = document.getElementById('neckVisual');
+        document.querySelectorAll('.btn-puxada').forEach(b => b.classList.remove('active'));
+        mira.style.display = pescoco.style.display = 'none';
+        if(tipo === 'off') { document.getElementById('btn-off').classList.add('active'); return; }
+        document.getElementById('btn-' + tipo).classList.add('active');
+        mira.style.display = 'block';
+        mira.style.left = '53%'; 
+        if(tipo === 'head') mira.style.top = '16%';
+        else if(tipo === 'neck') { mira.style.top = '25%'; pescoco.style.display = 'block'; pescoco.style.top = '25%'; pescoco.style.left = '53%'; }
+        else if(tipo === 'chest') mira.style.top = '38%';
+    }
+    function mostrarSelecao() { document.getElementById('gameSelector').style.display = 'flex'; }
+    function fecharModal() { document.getElementById('gameSelector').style.display = 'none'; }
+    function abrirFF(packageName) {
+        const btn = document.getElementById('btnInjetar');
+        btn.innerText = "INJETANDO...";
+        fecharModal();
+        setTimeout(() => {
+            alert("FUNÇÕES INJETADAS COM SUCESSO!");
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const scheme = packageName.includes('max') ? 'freefiremax' : 'freefire';
+            const schemeIOS = packageName.includes('max') ? 'freefire-max://' : 'freefire://';
+            if (isIOS) window.location.href = schemeIOS;
+            else window.location.href = `intent://#Intent;scheme=${scheme};package=${packageName};end`;
+            
+            btn.innerText = "INJETAR";
+        }, 1500);
+    }
+    document.querySelectorAll('.tab').forEach(tab => {
+        tab.onclick = () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            tab.classList.add('active');
+            document.getElementById(tab.dataset.target).classList.add('active');
+        };
+    });
+  </script>
+ </body>
+    </html>
